@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Điều ước Noel 2026</title>
+<meta name="description" content="Thẻ điều ước Noel: quét mã QR trên thẻ bốc thăm để xem một điều ước theo số, kèm nhắc ghi số lên quà và hạn nộp. Giao diện xanh thông, đỏ Noel, tuyết, kiểu Secret Santa.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Pacifico&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:#0f4a37;color:#14231d;font:17px/1.55 "Be Vietnam Pro",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:28px 16px;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.snow{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1.5px,transparent 2px),radial-gradient(#fff 1px,transparent 1.5px);background-size:90px 90px,55px 55px;background-position:0 0,20px 30px;opacity:.35;animation:fall 14s linear infinite}
+@keyframes fall{to{background-position:0 900px,20px 580px}}
+.card{position:relative;width:100%;max-width:520px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.top{background:#c8102e;color:#fff;text-align:center;padding:22px 20px 20px}
+.top small{display:block;font-weight:600;letter-spacing:.02em;color:#ffe08a}
+.top h1{margin:4px 0 0;font-family:Pacifico,cursive;font-weight:400;font-size:44px;line-height:1.2}
+.body{padding:26px 26px 22px}
+.lbl{font-size:14px;font-weight:600;color:#5b6b64;margin-bottom:6px}
+.wish{font-size:22px;font-weight:600;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}
+.links{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.links a{display:block;text-align:center;background:#0f4a37;color:#fff;text-decoration:none;font-weight:600;padding:13px 16px;border-radius:12px;min-height:44px}
+.tag{margin-top:22px;background:#fdf1f3;border:2px dashed #c8102e;border-radius:14px;padding:14px 16px;text-align:center}
+.tag b{display:block;font-size:30px;color:#c8102e;line-height:1.2}
+.info{margin-top:18px;font-size:15px;color:#33433c}
+.info li{margin:4px 0}
+.foot{text-align:center;font-size:14px;color:#0f4a37;font-weight:600;padding:0 20px 20px}
+.none{padding:40px 26px;text-align:center}
+</style>
+<div class="snow" aria-hidden="true"></div>
+<main class="card" id="app">
+<div class="top"><small>Điều ước Noel 2026 · TFC Hà Nội</small><h1 id="ttl">Điều ước</h1></div>
+<div id="content" class="none">Hãy quét mã QR trên thẻ bốc thăm của bạn để xem điều ước nhé! 🎄</div>
+</main>
+<script>
+{
+const DATA={"03": "Thẻ quà tặng Starbucks", "04": "Bao lì xì chứa 250k", "05": "2 lọ kem đánh răng Sensodyne", "06": "Son dưỡng lành tính", "07": "Kem tay mini L'Occitane (liên hệ chị Thu Phương – Mittie House). Ưu tiên mùi hạnh nhân hoặc bơ đậu mỡ 20%; hết hàng thì kem chân cũng được", "08": "3 tờ tiền: 2 tờ 100k và 1 tờ 50k", "09": "Chuốt mi Mude Inspire Curling, màu 01 Black", "10": "Voucher Winmart / thẻ quà tặng Highlands / Starbucks", "11": "Cốc inox giữ nhiệt", "12": "Tai nghe không dây", "13": "Set khăn + găng tay màu kem (https://s.shopee.vn/7pvcgJNMET) và mũ beret nâu cafe (https://s.shopee.vn/1ClLyHOdK) – nhớ áp mã", "14": "Hộp mặt nạ 10 miếng Mediheal hoặc Wonjin", "15": "Khuôn nướng bánh canele chống dính (https://vn.shp.ee/vbbgUEZX) HOẶC chậu cây ~20cm + đất + phân tan chậm cho cây lưỡi hổ (chỉ chậu, không cây)", "16": "Voucher Green SM hoặc ShopeeFood", "17": "Đôi tất thể thao", "18": "1 cái bút và 1 quyển sổ cỡ vừa có dòng kẻ, thật cute", "19": "Sách \"Sự đầy đủ của giản đơn\" – Andy Couturier (Tiki)", "20": "Balo Captain America màu xanh mẫu A (https://vn.shp.ee/e2a4CtXH)", "21": "Dép đi trong nhà mùa đông (https://s.shopee.vn/LpbnLHAlI)", "22": "Hạt điều rang muối", "23": "Bộ dĩa inox", "24": "1 lọ sữa tắm nhỏ xinh", "25": "Lược chải đầu màu Lightpink (https://s.shopee.vn/5VXl6ciPp8). Thiếu bao nhiêu tiền liên hệ Ngân Hạnh ạ (chính chủ ngại)", "26": "Tai nghe có dây (https://vn.shp.ee/FvXGeYAq)", "27": "Dép đi trong nhà màu hồng", "28": "Tai nghe cắm dây cho iPhone 15 (Type-C), gợi ý Baseus Encok", "29": "Sữa tắm Byphasse 1L – đặt shop Lê Thu Phương", "30": "Sữa tắm Pháp chai 1L – đặt shop Lê Thu Phương", "31": "Viên rửa bát Sun All in One xách tay Pháp – shop Lê Thu Phương", "32": "Sữa tắm Enchanteur hương Iris + lăn hương Iris, canh sale 20–25% (https://vn.shp.ee/BP4bwh79 , https://vn.shp.ee/yzrQNFzv)", "33": "Link Shopee: https://vn.shp.ee/CyUed83h", "34": "Set Body Shop mùa Giáng sinh – quà có sẵn trên bàn chủ nhân, chỉ cần lấy và đóng hộp đẹp", "35": "Tai nghe màu tím (không đủ budget thì trắng/hồng) (https://vn.shp.ee/frMoAXNy)", "36": "Lịch bàn thầy Thích Nhất Hạnh", "37": "Chảo Tamagoyaki JEETEE chống dính (https://vn.shp.ee/m1rFqJmY)", "38": "Cell Fusion C – mặt nạ rau má hạ nhiệt giảm mụn (https://vn.shp.ee/iaZmpXj3)", "39": "Kem tay The Body Shop mùi Matcha (https://vn.shp.ee/fGknSLxd)", "40": "Dầu gội", "41": "10 quyển truyện Conan (trừ tập 50 đến 100)", "42": "Bình giữ nhiệt", "43": "Bình giữ nhiệt pha trà (https://vn.shp.ee/EtTevH8w)", "44": "Kem tay – mua tại shop chị Lê Thu Phương", "45": "Voucher Winmart", "46": "Sữa tắm 1L Pháp – liên hệ shop Mittie House", "47": "Socola tươi Esprit của Pháp, 240k/hộp 250g (shop Lê Thu Phương)", "48": "Hub Type-C USB 3.0 UT8D (https://vn.shp.ee/GeNpDCMd)", "49": "Chiếc ô che mưa nắng", "50": "Bộ mặc nhà kẻ đen size XL (https://s.shopee.vn/1BOkKFadr3)", "51": "Đồ chơi ghép hình cho bé (https://vn.shp.ee/QQPoBLPv)", "52": "Quà đã săn sale sẵn – người bốc liên hệ Khánh Linh (NK3) lấy quà, chỉ việc gói", "53": "Bình giữ nhiệt Lock&Lock 500ml", "54": "PA1: Phấn má 3CE Mood Recipe Face Blush màu Mono Pink (order Lybalansieucute). PA2: Phấn má Ofelia màu 04 Miss Ivy (https://vn.shp.ee/cDoe6m3D) + kem tay mini Cỏ Mềm trà đào (https://vn.shp.ee/mEtfMBoQ) – vượt budget thì bỏ kem tay", "55": "Đèn đốt nến thơm màu trắng (https://vn.shp.ee/NQ2LtScz)", "56": "Hộp đựng thực phẩm nắp gập Mega Point 1100ml, 2400ml (Winmart tầng 4 Vincom Bà Triệu)", "57": "Bình nước giữ nhiệt dáng basic", "58": "Salami (liên hệ chị Lê Thu Phương)", "59": "Kem dưỡng ẩm cấp nước Neutrogena Hydro Boost Aqua Gel, 250k/hộp (shop Lê Thu Phương)", "60": "Bộ thìa ăn phở set 6 cái (https://s.shopee.vn/4fycpJuUoH)", "61": "Ống thở hoặc bàn quạt số 8", "62": "Xịt khoáng Cỏ Mềm và dung dịch vệ sinh máy rửa bát Finish (đã chuẩn bị)", "63": "Tẩy tế bào chết da đầu Cocoon (https://vn.shp.ee/a6m9DWg1)", "64": "Kem dưỡng ẩm cấp nước Neutrogena Hydro Boost Aqua Gel (shop Lê Thu Phương)", "65": "Mứt gừng + quà chị Thanh", "66": "Voucher Winmart", "67": "Link Shopee: https://vn.shp.ee/h7edxddP", "68": "Link Shopee: https://vn.shp.ee/QDDzLdWV", "69": "1 món quà tuỳ ý", "70": "Bình giữ nhiệt 500ml", "71": "Mình đợi chờ một món quà bí mật từ người tặng nha", "72": "Mình đợi chờ một món quà bí mật từ người tặng nha", "73": "Mình đợi chờ một món quà bí mật từ người tặng nha", "74": "Mình đợi chờ một món quà bí mật từ người tặng nha", "75": "Mình đợi chờ một món quà bí mật từ người tặng nha", "76": "Mình đợi chờ một món quà bí mật từ người tặng nha", "77": "Mình đợi chờ một món quà bí mật từ người tặng nha", "78": "Mình đợi chờ một món quà bí mật từ người tặng nha", "79": "Mình đợi chờ một món quà bí mật từ người tặng nha", "80": "Mình đợi chờ một món quà bí mật từ người tặng nha", "81": "Mình đợi chờ một món quà bí mật từ người tặng nha"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function show(){
+  const m=(location.hash||'').match(/^#so-(\d{1,2})$/);
+  const no=m?m[1].padStart(2,'0'):null;
+  const ttl=document.getElementById('ttl'),box=document.getElementById('content');
+  if(!no||!DATA[no]){ttl.textContent='Điều ước';box.className='none';box.textContent='Hãy quét mã QR trên thẻ bốc thăm của bạn để xem điều ước nhé! 🎄';return}
+  document.title='Điều ước số '+no;
+  ttl.textContent='Điều ước số '+no;
+  const raw=DATA[no];
+  const urls=raw.match(/https:\/\/[^\s)]+/g)||[];
+  let text=raw;
+  urls.forEach(u=>{text=text.split(u).join('')});
+  text=text.replace(/\(\s*,?\s*\)/g,'').replace(/\(\s*\)/g,'').replace(/\s{2,}/g,' ').replace(/\s+([.,)])/g,'$1').trim();
+  box.className='body';
+  box.innerHTML='<div class="lbl">Ông già Noel bí mật ơi, điều ước là:</div><div class="wish">'+esc(text||'Xem link bên dưới')+'</div>'
+   +(urls.length?'<div class="links">'+urls.map((u,i)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">Mở link sản phẩm'+(urls.length>1?' '+(i+1):'')+'</a>').join('')+'</div>':'')
+   +'<div class="tag">Gói quà và ghi lên quà<b>SỐ '+no+'</b></div>'
+   +'<ul class="info"><li>Quà tối đa 250k</li><li>Nộp quà trước <b>17h ngày 22/12</b> cho đầu mối tổ công đoàn: NK1+2 – Bùi Hoàng Anh · NK3+4+LCNĐ – Diệu Linh · XK – chị Mai Khánh Linh</li><li>Giữ bí mật mình bốc được số nào nhé 🤫</li></ul>';
+  if(!document.querySelector('.foot')){const f=document.createElement('div');f.className='foot';f.textContent='Merry Christmas 🎄';document.getElementById('app').appendChild(f)}
+}
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
